@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Indic Invoice Parser</title>
+    <link rel="icon" href="/assets/mark.svg" />
+    <link rel="stylesheet" href="/assets/style.css?v=10" />
+    <script defer src="/assets/app.js?v=11"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="/"
+          ><img
+            src="/assets/mark.svg"
+            width="34"
+            height="34"
+            alt=""
+          />Indic Invoice Parser</a
+        >
+        <div class="links">
+          <button id="reviewNav" aria-pressed="true">
+            <i data-icon="grid"></i>Workspace
+          </button>
+          <button id="reportNav" aria-pressed="false">
+            <i data-icon="chart"></i>Benchmarks
+          </button>
+        </div>
+        <div class="status">
+          <span id="runtime">Local model</span
+          ><a href="/docs" target="_blank" rel="noopener"
+            >API docs<i data-icon="external"></i
+          ></a>
+        </div>
+      </nav>
+    </header>
+    <main id="workspace">
+      <div class="row intro">
+        <div>
+          <h1>Document extraction</h1>
+          <p>
+            Review invoice and challan fields side by side with the original.
+          </p>
+        </div>
+        <div id="modelName" hidden></div>
+        <div id="comparison" hidden>
+          <span>Qwen3-VL 2B</span>
+          <div class="tabs segmented">
+            <button id="baseView" aria-pressed="true">Base</button>
+            <button id="tunedView" aria-pressed="false">Fine-tuned</button>
+          </div>
+        </div>
+        <button class="primary" id="upload">
+          <i data-icon="upload"></i>Upload document
+        </button>
+        <input
+          hidden
+          type="file"
+          id="file"
+          accept="image/png,image/jpeg,image/webp,image/tiff,.pdf,.docx"
+        />
+      </div>
+      <div class="row bar">
+        <div class="samples">
+          <span>Examples</span>
+          <div class="tabs" id="samples"></div>
+        </div>
+        <div class="options">
+          <select id="scope" aria-label="Extraction detail" title="Quick summary skips line items and other details">
+            <option value="full">Full document</option>
+            <option value="summary">Quick summary · No items</option>
+          </select>
+          <select id="pageLanguage" aria-label="Document language" title="Optional language hint for mixed-language documents">
+            <option value="">Auto language</option>
+          </select>
+          <label
+            class="mode"
+            title="Boost contrast and inspect handwritten entries. Experimental."
+            ><input type="checkbox" id="handwriting" /><span></span
+            >Handwriting</label
+          >
+          <button
+            id="presetToggle"
+            aria-expanded="false"
+            aria-controls="presetPanel"
+          >
+            <i data-icon="sliders"></i
+            ><span id="presetText">Automatic fields</span
+            ><i data-icon="chevron"></i>
+          </button>
+        </div>
+      </div>
+      <dialog id="presetPanel" hidden aria-labelledby="presetHeading">
+        <div class="row">
+          <h2 id="presetHeading">Field preset</h2>
+          <button aria-label="Close preset" id="closePreset">
+            <i data-icon="close"></i>
+          </button>
+        </div>
+        <p>
+          Leave the list empty to discover fields automatically. Your preset
+          applies to every page and future uploads in this browser.
+        </p>
+        <div id="headerShortcut" hidden>
+          <button id="headerPreset" aria-describedby="headerHelp">
+            Invoice number only
+          </button>
+          <button id="totalPreset" aria-describedby="headerHelp">
+            Invoice total only
+          </button>
+          <p id="headerHelp">
+            On the next upload or rerun, read the number from the header or
+            check the final invoice amount. Use automatic fields for challans.
+          </p>
+        </div>
+        <div class="row">
+          <label for="preset">Output fields</label
+          ><button class="small-action" id="template">
+            Use invoice fields
+          </button>
+        </div>
+        <textarea
+          id="preset"
+          rows="5"
+          spellcheck="false"
+          placeholder="invoice_number, invoice_date, vendor_name, gstin, items, total"
+        ></textarea>
+        <p>
+          Separate names with commas or new lines. Match custom labels with
+          <code>order_id = PO No | Order Ref</code>. Missing values appear as
+          <code>null</code>.
+        </p>
+        <label class="mode"
+          ><input type="checkbox" id="extras" /><span></span>Include other
+          fields</label
+        >
+        <p id="presetError" role="alert" hidden></p>
+        <div class="row">
+          <button id="clearPreset">Reset to automatic</button
+          ><button class="primary" id="applyPreset">Apply preset</button>
+        </div>
+      </dialog>
+      <dialog id="regionPanel" aria-labelledby="areaTitle">
+        <div class="row">
+          <h2 id="areaTitle">Read a photo area</h2>
+          <button id="closeArea" aria-label="Close area reader">×</button>
+        </div>
+        <p>
+          Drag around a value or word. For an isolated integer, try Handwritten
+          digits. For a line with several numbers, choose Quantity or Unit price
+          and check the result.
+        </p>
+        <div id="areaFrame">
+          <canvas
+            id="areaCanvas"
+            aria-label="Select a rectangle on the photo"
+          ></canvas>
+        </div>
+        <div class="area-options">
+          <label>Destination field<select id="areaTarget"></select></label>
+          <label
+            >Reading mode<select id="areaMode">
+              <option value="word">Handwritten word</option>
+              <option value="digits">Handwritten digits</option>
+              <option value="identifier">Invoice number</option>
+              <option value="quantity">Quantity</option>
+              <option value="unit_price">Unit price</option>
+              <option value="amount">Handwritten amount</option>
+              <option value="text">Printed text</option>
+            </select></label
+          >
+          <label
+            >Language hint<select id="areaLanguage">
+              <option value="">Automatic</option>
+            </select></label
+          >
+          <button id="areaRead" disabled>Read selection</button>
+        </div>
+        <div id="areaNotice" role="status"></div>
+        <div class="row" id="areaResult" hidden>
+          <input id="areaValue" aria-label="Suggested field value" dir="auto" />
+          <button id="areaApply" class="primary">Use value</button>
+        </div>
+      </dialog>
+      <div class="panes">
+        <section id="left" aria-label="Source document">
+          <div class="row head">
+            <div class="filename">
+              <i data-icon="file"></i><strong id="name">Source document</strong>
+            </div>
+            <div class="zoom">
+              <button aria-label="Zoom out" id="minus">
+                <i data-icon="minus"></i></button
+              ><button id="fit" title="Fit to window">Fit</button
+              ><button aria-label="Zoom in" id="plus">
+                <i data-icon="plus"></i></button
+              ><button aria-label="Expand document" id="expand">
+                <i data-icon="expand"></i>
+              </button>
+            </div>
+          </div>
+          <div id="paper">
+            <p>Drop an invoice or a delivery challan here.</p>
+          </div>
+          <div class="row foot">
+            <span id="fileHint"
+              ><i data-icon="info"></i>Images, PDF or DOCX · 15 MiB max</span
+            >
+            <select
+              id="orientation"
+              hidden
+              aria-label="Photo orientation for next extraction"
+              title="Rotation after camera orientation. Run again to apply."
+            >
+              <option value="auto">Auto rotate</option>
+              <option value="0">Original</option>
+              <option value="90">90° left</option>
+              <option value="-90">90° right</option>
+              <option value="180">180°</option>
+            </select>
+            <button id="openArea" hidden>Read area</button>
+            <button id="rerun" disabled>
+              <i data-icon="refresh"></i>Run again
+            </button>
+          </div>
+        </section>
+        <section id="right" aria-label="Extracted data">
+          <div class="row head">
+            <div class="tabs segmented">
+              <button id="fields" aria-pressed="true">
+                <i data-icon="list"></i>Fields</button
+              ><button id="json" aria-pressed="false">
+                <i data-icon="code"></i>JSON
+              </button>
+            </div>
+            <select id="page" hidden aria-label="Page"></select
+            ><small id="timing"></small>
+          </div>
+          <div id="results">
+            <div id="message" role="status"></div>
+            <div id="form"></div>
+            <pre id="raw" hidden></pre>
+          </div>
+          <div class="row foot">
+            <button id="verify"><i data-icon="check"></i>Check edits</button>
+            <div class="tabs">
+              <button
+                id="label"
+                title="Save this image and its corrected fields as a JSONL training record"
+              >
+                Save label</button
+              ><button id="csv">CSV</button
+              ><button id="save" class="primary">
+                <i data-icon="download"></i>Download JSON
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <p class="hint">
+        <i data-icon="lock"></i>The local server processes files. Examples use saved
+        predictions. Run again for live inference.
+      </p>
+    </main>
+    <main id="benchmarks" hidden>
+      <div class="row intro">
+        <div>
+          <h1>Extraction benchmarks</h1>
+          <p>Compare Qwen3-VL 2B with its GST adapter on synthetic pages.</p>
+        </div>
+        <button id="back"><i data-icon="grid"></i>Back to workspace</button>
+      </div>
+      <div class="row bar benchmark-controls">
+        <label for="cohortSelect">Evaluation set</label>
+        <select id="cohortSelect"></select>
+        <span id="cohort"></span>
+      </div>
+      <div id="metrics" aria-live="polite"></div>
+      <section class="report">
+        <h2>Output quality and speed</h2>
+        <div id="quality"></div>
+      </section>
+      <section class="report">
+        <h2>How to read the results</h2>
+        <p>
+          <strong>Field F1</strong> checks both the key and the value, including
+          each row in a table. Normalized matching allows equivalent dates,
+          amounts and label punctuation. Strict matching uses the standardized
+          output as returned.
+        </p>
+        <p>
+          <strong>Value recall</strong> counts reference values anywhere on the
+          correct page, even if assigned to the wrong party. Always check
+          GSTINs, invoice numbers and totals against the original.
+        </p>
+        <p id="limitations"></p>
+      </section>
+      <section class="report">
+        <h2>Mixed-language evaluation · Qwen3.5 2B</h2>
+        <p>A separate fine-tuned model read 38 synthetic two-item invoices across
+          26 language profiles. All totals matched, 19 item tables matched and
+          9 pages matched in full. On four real photos with handwritten totals,
+          two totals matched. Verify names, decimal places and line items.</p>
+      </section>
+    </main>
+  </body>
+</html>

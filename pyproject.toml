@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["indic_invoice_parser"]
+package-dir = { indic_invoice_parser = "src" }
+
+[tool.setuptools.package-data]
+indic_invoice_parser = ["static/*"]
+
+[project]
+name = "indic-invoice-parser"
+version = "1.0.0"
+description = "Local, multilingual invoice and delivery challan extraction with Qwen vision-language models"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "pydantic>=2.14.4", "fastapi>=0.168.1", "uvicorn>=0.57.0",
+  "python-multipart>=0.0.34", "pillow>=13", "pypdfium2>=5.15.2", "python-docx>=1.2.0",
+  "numpy>=2.5.5",
+]
+
+[project.optional-dependencies]
+mac = ["mlx-vlm>=0.8.4; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+gpu = ["torch>=2.15.0", "torchvision>=0.29.2", "transformers>=5.27.1", "peft>=0.22", "accelerate>=1.16"]

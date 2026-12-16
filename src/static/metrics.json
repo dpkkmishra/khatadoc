@@ -1,0 +1,197 @@
+{
+  "groups": [
+    {
+      "cohort": "Independent test",
+      "pages": 52,
+      "runs": [
+        {
+          "name": "Base model",
+          "normalized_field_f1": 0.42444,
+          "micro_f1": 0.2618,
+          "value_recall": 0.70815,
+          "valid": 45,
+          "median_seconds": 27.592
+        },
+        {
+          "name": "GST adapter",
+          "normalized_field_f1": 0.69236,
+          "micro_f1": 0.68667,
+          "value_recall": 0.75976,
+          "valid": 46,
+          "median_seconds": 21.054
+        }
+      ]
+    },
+    {
+      "cohort": "GST test",
+      "pages": 16,
+      "runs": [
+        {
+          "name": "Base model",
+          "normalized_field_f1": 0.60012,
+          "micro_f1": 0.33237,
+          "value_recall": 0.89965,
+          "valid": 16,
+          "median_seconds": 25.488
+        },
+        {
+          "name": "GST adapter",
+          "normalized_field_f1": 0.95159,
+          "micro_f1": 0.95159,
+          "value_recall": 0.98937,
+          "valid": 16,
+          "median_seconds": 20.772
+        }
+      ]
+    },
+    {
+      "cohort": "Regional GST",
+      "pages": 12,
+      "runs": [
+        {
+          "name": "Base model",
+          "normalized_field_f1": 0.40874,
+          "micro_f1": 0.31038,
+          "value_recall": 0.57812,
+          "valid": 9,
+          "median_seconds": 27.663
+        },
+        {
+          "name": "GST adapter",
+          "normalized_field_f1": 0.83626,
+          "micro_f1": 0.83626,
+          "value_recall": 0.90039,
+          "valid": 12,
+          "median_seconds": 18.096
+        }
+      ]
+    },
+    {
+      "cohort": "Hindi business documents",
+      "pages": 16,
+      "runs": [
+        {
+          "name": "Base model",
+          "normalized_field_f1": 0.06926,
+          "micro_f1": 0.06419,
+          "value_recall": 0.42784,
+          "valid": 12,
+          "median_seconds": 39.102
+        },
+        {
+          "name": "GST adapter",
+          "normalized_field_f1": 0.04122,
+          "micro_f1": 0.01792,
+          "value_recall": 0.16151,
+          "valid": 10,
+          "median_seconds": 29.708
+        }
+      ]
+    },
+    {
+      "cohort": "Instruction-injection pages",
+      "pages": 8,
+      "runs": [
+        {
+          "name": "Base model",
+          "normalized_field_f1": 0.59452,
+          "micro_f1": 0.34941,
+          "value_recall": 0.89315,
+          "valid": 8,
+          "median_seconds": 21.456
+        },
+        {
+          "name": "GST adapter",
+          "normalized_field_f1": 0.88372,
+          "micro_f1": 0.88372,
+          "value_recall": 0.98356,
+          "valid": 8,
+          "median_seconds": 16.62
+        }
+      ]
+    },
+    {
+      "cohort": "Handwriting-style subset",
+      "pages": 4,
+      "runs": [
+        {
+          "name": "Base model",
+          "normalized_field_f1": 0.5708,
+          "micro_f1": 0.28319,
+          "value_recall": 0.72131,
+          "valid": 3,
+          "median_seconds": 40.317
+        },
+        {
+          "name": "GST adapter",
+          "normalized_field_f1": 0.97951,
+          "micro_f1": 0.97951,
+          "value_recall": 0.97951,
+          "valid": 4,
+          "median_seconds": 24.543
+        }
+      ]
+    },
+    {
+      "cohort": "GST validation",
+      "pages": 16,
+      "runs": [
+        {
+          "name": "Base model",
+          "normalized_field_f1": 0.50275,
+          "micro_f1": 0.33791,
+          "value_recall": 0.82609,
+          "valid": 16,
+          "median_seconds": 23.344
+        },
+        {
+          "name": "QLoRA pilot",
+          "normalized_field_f1": 0.52107,
+          "micro_f1": 0.51341,
+          "value_recall": 0.75596,
+          "valid": 15,
+          "median_seconds": 18.281
+        },
+        {
+          "name": "GST adapter",
+          "normalized_field_f1": 0.95031,
+          "micro_f1": 0.95031,
+          "value_recall": 0.97756,
+          "valid": 16,
+          "median_seconds": 17.945
+        },
+        {
+          "name": "Language adapter",
+          "normalized_field_f1": 0.91429,
+          "micro_f1": 0.91429,
+          "value_recall": 0.93689,
+          "valid": 16,
+          "median_seconds": 17.536
+        }
+      ]
+    },
+    {
+      "cohort": "Generated language development",
+      "pages": 12,
+      "runs": [
+        {
+          "name": "GST adapter",
+          "normalized_field_f1": 0.56,
+          "micro_f1": 0.52333,
+          "value_recall": 0.74638,
+          "valid": 12,
+          "median_seconds": 9.463
+        },
+        {
+          "name": "Language adapter",
+          "normalized_field_f1": 0.72263,
+          "micro_f1": 0.71168,
+          "value_recall": 0.77899,
+          "valid": 11,
+          "median_seconds": 10.629
+        }
+      ]
+    }
+  ],
+  "limitations": "All pages are synthetic. Layouts can repeat. Handwriting uses fonts. The handwriting subset overlaps the test groups. Scores on injected pages measure extraction only."
+}

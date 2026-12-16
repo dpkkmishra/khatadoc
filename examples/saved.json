@@ -1,0 +1,421 @@
+{
+  "rows": [
+    {
+      "image": "invoice-en.png",
+      "seconds": 63.17,
+      "document": {
+        "vendor_name": "Lotus Stationery",
+        "gstin": "09ABCCZ2100X1ZN",
+        "invoice_number": "INV-2824",
+        "invoice_date": "22/02/2026",
+        "buyer_name": "Nirmal School",
+        "bill_to_currency": "INR",
+        "items": [
+          {
+            "description": "Paper clips",
+            "quantity": 9,
+            "unit": "box",
+            "rate": 40.0,
+            "amount": 360.0
+          },
+          {
+            "description": "Ink bottles",
+            "quantity": 6,
+            "unit": "pcs",
+            "rate": 80.0,
+            "amount": 480.0
+          }
+        ],
+        "taxes": [
+          {
+            "type": "CGST",
+            "rate": 9,
+            "amount": 75.6
+          },
+          {
+            "type": "SGST",
+            "rate": 9,
+            "amount": 75.6
+          }
+        ],
+        "total_subtotal": 840.0,
+        "total_taxes_total": 151.2,
+        "total_total": 991.2,
+        "footer_sample": "SYNTHETIC SAMPLE"
+      },
+      "issues": [],
+      "expected": 20,
+      "mismatches": [
+        "bill_to_currency",
+        "cgst_9",
+        "currency",
+        "footer_sample",
+        "sgst_9",
+        "subtotal",
+        "taxes[0].amount",
+        "taxes[0].rate",
+        "taxes[0].type",
+        "taxes[1].amount",
+        "taxes[1].rate",
+        "taxes[1].type",
+        "total",
+        "total_subtotal",
+        "total_taxes_total",
+        "total_total"
+      ],
+      "matching_values": 20
+    },
+    {
+      "image": "invoice-hi.png",
+      "seconds": 25.09,
+      "document": {
+        "vendor_name": "अंकुर पेपर्स",
+        "company_address": null,
+        "company_contact": null,
+        "gstin": "09ABCCZ2102X1ZL",
+        "invoice_number": "INV-9928",
+        "invoice_date": "24/12/2026",
+        "items": [
+          {
+            "description": "विवरण",
+            "quantity": "ए४ कागज",
+            "unit": "10",
+            "price": "ream",
+            "amount": "360.00",
+            "total": "3600.00"
+          },
+          {
+            "description": "फाइल कवर",
+            "quantity": "2",
+            "unit": "pcs",
+            "price": "20.00",
+            "amount": "20.00",
+            "total": "40.00"
+          },
+          {
+            "description": "पेपर क्लिप",
+            "quantity": "7",
+            "unit": "box",
+            "price": "40.00",
+            "amount": "40.00",
+            "total": "280.00"
+          }
+        ],
+        "total": "3920.00",
+        "cgst": "9%",
+        "sgst": "9%",
+        "total_tax": "352.80",
+        "total_amount": "4625.60",
+        "footer_sample": "SYNTHETIC SAMPLE"
+      },
+      "issues": [
+        "Check blank field ‘company_address’.",
+        "Check blank field ‘company_contact’.",
+        "Multiple totals differ. Confirm the final amount against the document."
+      ],
+      "expected": 25,
+      "mismatches": [
+        "buyer_name",
+        "cgst",
+        "cgst_9",
+        "currency",
+        "footer_sample",
+        "items[0].amount",
+        "items[0].description",
+        "items[0].price",
+        "items[0].quantity",
+        "items[0].rate",
+        "items[0].total",
+        "items[0].unit",
+        "items[1].amount",
+        "items[1].price",
+        "items[1].quantity",
+        "items[1].rate",
+        "items[1].total",
+        "items[2].amount",
+        "items[2].price",
+        "items[2].quantity",
+        "items[2].rate",
+        "items[2].total",
+        "sgst",
+        "sgst_9",
+        "subtotal",
+        "total",
+        "total_amount",
+        "total_tax"
+      ],
+      "matching_values": 22
+    },
+    {
+      "image": "challan-hi-en.jpg",
+      "seconds": 61.188,
+      "document": {
+        "challan_number": "DC-7912",
+        "challan_date": "16/09/2026",
+        "buyer_name": "Nirmal School",
+        "buyer_address": null,
+        "vendor_name": "आरव ट्रेडर्स",
+        "vendor_address": "लखनऊ",
+        "items": [
+          {
+            "description": "बॉल पेन",
+            "quantity": 8,
+            "unit": "box"
+          },
+          {
+            "description": "फाइल कवर",
+            "quantity": 9,
+            "unit": "pcs"
+          }
+        ],
+        "delivery_challan_remarks": "प्राप्तकर्ता के हस्ताक्षर",
+        "delivery_challan_authorised_by": null,
+        "delivery_challan_sample_type": "SYNTHETIC SAMPLE"
+      },
+      "issues": [
+        "Check blank field ‘buyer_address’.",
+        "Check blank field ‘delivery_challan_authorised_by’."
+      ],
+      "expected": 11,
+      "mismatches": [
+        "buyer_name",
+        "deliver_to",
+        "delivery_challan_remarks",
+        "delivery_challan_sample_type",
+        "location",
+        "vendor_address"
+      ],
+      "matching_values": 11
+    },
+    {
+      "image": "invoice-hi-en.jpg",
+      "document": {
+        "invoice_number": "TX/84681",
+        "invoice_date": "13/06/2027",
+        "vendor_name": "दीपा",
+        "buyer_name": "Hill Stores",
+        "items": [
+          {
+            "description": "तेल",
+            "quantity": 9,
+            "rate": 225,
+            "amount": 2025
+          },
+          {
+            "description": "Coffee",
+            "quantity": 26,
+            "rate": 58,
+            "amount": 1508
+          }
+        ],
+        "total": 3533.0
+      },
+      "issues": [],
+      "seconds": 4.25,
+      "expected": 13,
+      "matching_values": 13,
+      "mismatches": [],
+      "model": "Qwen3.5 2B · Fine-tuned"
+    },
+    {
+      "document": {
+        "invoice_title": "INVOICE",
+        "invoice_number": "HW-104",
+        "invoice_date": "12/12/2026",
+        "vendor_name": "Maple Paper Co",
+        "buyer_name": "River Books",
+        "items": [
+          {
+            "item": "Notebooks",
+            "quantity": 4,
+            "rate": 50,
+            "amount": 200
+          },
+          {
+            "item": "Pens",
+            "quantity": 5,
+            "rate": 10,
+            "amount": 50
+          }
+        ],
+        "total": "₹250"
+      },
+      "seconds": 7.985,
+      "issues": [
+        "Synthetic handwriting. Check names, quantities and amounts against the image."
+      ],
+      "image": "invoice-handwritten-en.jpg",
+      "handwritten": true,
+      "model": "Qwen3-VL 2B · MLX"
+    }
+  ],
+  "alternative": [
+    {
+      "image": "invoice-en.png",
+      "seconds": 10.034,
+      "document": {
+        "invoice_number": "INV-2824",
+        "invoice_date": "2026-02-22",
+        "place_of_supply": "India",
+        "supply_type": "inter_state",
+        "reverse_charge": false,
+        "vendor_name": "Lotus Stationery",
+        "gstin": "09ABCCZ2100X1ZN",
+        "buyer_name": "Nirmal School",
+        "subtotal": 840.0,
+        "cgst": 75.6,
+        "sgst": 75.6,
+        "total": 991.2,
+        "items": [
+          {
+            "description": "Paper clips",
+            "quantity": 9.0,
+            "unit": "box",
+            "rate": 40.0,
+            "taxable_value": 360.0,
+            "gst_rate": 9.0
+          },
+          {
+            "description": "Ink bottles",
+            "quantity": 6.0,
+            "unit": "pcs",
+            "rate": 80.0,
+            "taxable_value": 480.0,
+            "gst_rate": 9.0
+          }
+        ]
+      },
+      "issues": [],
+      "expected": 20,
+      "mismatches": [
+        "cgst",
+        "cgst_9",
+        "currency",
+        "invoice_date",
+        "items[0].amount",
+        "items[0].gst_rate",
+        "items[0].taxable_value",
+        "items[1].amount",
+        "items[1].gst_rate",
+        "items[1].taxable_value",
+        "place_of_supply",
+        "reverse_charge",
+        "sgst",
+        "sgst_9",
+        "supply_type"
+      ],
+      "matching_values": 19
+    },
+    {
+      "image": "invoice-hi.png",
+      "seconds": 11.214,
+      "document": {
+        "invoice_number": "INV-9928",
+        "invoice_date": "2026-12-24",
+        "place_of_supply": "Chandigarh",
+        "supply_type": "inter_state",
+        "reverse_charge": false,
+        "vendor_name": "Ankur Paper",
+        "gstin": "09ABCCZ2102X1ZL",
+        "buyer_name": "Kumar Chalanan",
+        "subtotal": 3920.0,
+        "cgst": 352.8,
+        "sgst": 352.8,
+        "igst": 0.0,
+        "total": 4625.6,
+        "items": [
+          {
+            "description": "10 ream",
+            "quantity": 10.0,
+            "rate": 360.0,
+            "taxable_value": 3600.0,
+            "gst_rate": 0.0
+          },
+          {
+            "description": "2 pcs",
+            "quantity": 2.0,
+            "rate": 20.0,
+            "taxable_value": 40.0,
+            "gst_rate": 0.0
+          },
+          {
+            "description": "7 box",
+            "quantity": 7.0,
+            "rate": 40.0,
+            "taxable_value": 280.0,
+            "gst_rate": 0.0
+          }
+        ]
+      },
+      "issues": [],
+      "expected": 25,
+      "mismatches": [
+        "buyer_name",
+        "cgst",
+        "cgst_9",
+        "currency",
+        "igst",
+        "invoice_date",
+        "items[0].amount",
+        "items[0].description",
+        "items[0].gst_rate",
+        "items[0].taxable_value",
+        "items[0].unit",
+        "items[1].amount",
+        "items[1].description",
+        "items[1].gst_rate",
+        "items[1].taxable_value",
+        "items[1].unit",
+        "items[2].amount",
+        "items[2].description",
+        "items[2].gst_rate",
+        "items[2].taxable_value",
+        "items[2].unit",
+        "place_of_supply",
+        "reverse_charge",
+        "sgst",
+        "sgst_9",
+        "supply_type",
+        "vendor_name"
+      ],
+      "matching_values": 16
+    },
+    {
+      "image": "challan-hi-en.jpg",
+      "seconds": 8.593,
+      "document": {
+        "challan_number": "DC-7912",
+        "challan_date": "2026-09-16",
+        "vendor_name": "आरव ट्रेडर्स",
+        "vendor_address": "लखनऊ",
+        "buyer_name": "Nirmal School",
+        "buyer_address": "",
+        "items": [
+          {
+            "description": "बॉल पेन",
+            "quantity": 8,
+            "unit": "box"
+          },
+          {
+            "description": "फाइल कवर",
+            "quantity": 9,
+            "unit": "pcs"
+          }
+        ]
+      },
+      "issues": [
+        "Check blank field ‘buyer_address’."
+      ],
+      "expected": 11,
+      "mismatches": [
+        "buyer_address",
+        "buyer_name",
+        "challan_date",
+        "deliver_to",
+        "location",
+        "vendor_address"
+      ],
+      "matching_values": 11
+    }
+  ]
+}
